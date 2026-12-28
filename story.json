@@ -1,0 +1,34 @@
+{
+  "week": "2026-12-29",
+  "main": {
+    "headline": "A Christmas Carol, signed and captioned",
+    "points": [
+      "Deaf actor Alex Nowak plays Bob Cratchit in Reading Rep's production, on until 3 January.",
+      "The BSL interpreter moves through the scenes, and at times the characters sign their own lines.",
+      "Captions match each speaker's costume colour.",
+      "Bells and clocks appear as projections."
+    ],
+    "question": "Access built into the show, or an interpreter at the side: which works better, and for whom?",
+    "links": [
+      {"label": "Review", "url": "https://www.westendbestfriend.co.uk/news/review-a-christmas-carol-reading-rep-2026"},
+      {"label": "Show and BSL trailer", "url": "https://www.readingrep.com/whats-on/a-christmas-carol2026/"}
+    ]
+  },
+  "reserve": {
+    "headline": "Podcasts get proper transcripts",
+    "points": [
+      "SiriusXM and Pandora will add transcripts to the podcasts on their services.",
+      "Transcripts name speakers and describe sounds; top podcasts get human review.",
+      "It settles a 2021 lawsuit brought by Deaf and hard-of-hearing people with the NAD."
+    ],
+    "question": "What does reading a podcast give you that listening doesn't, and what does it lose?",
+    "links": [
+      {"label": "NAD press release", "url": "https://nad.org/siriusxm-and-pandora-agree-to-provide-high-quality-podcast-transcripts-for-deaf-and-hard-of-hearing-consumers/"}
+    ]
+  },
+  "past": [
+    {"date": "2026-12-01", "headline": "A Christmas Carol, signed and captioned"},
+    {"date": "2026-11-24", "headline": "Apple TV adds sign language to films", "url": "https://www.apple.com/newsroom/2026/11/apple-tv-introduces-new-sign-language-interpretation-feature/"},
+    {"date": "2026-11-17", "headline": "Colleagues learn to sign for one deaf workmate", "url": "https://coloradosun.com/2026/11/16/longmont-city-workers-sign-language-class-deaf-employee"}
+  ]
+}
