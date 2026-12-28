@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Story">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0B1720">
+<title>Story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#0B1720}
+body{
+  font-family:Inter,system-ui,-apple-system,sans-serif;font-weight:400;color:#F2F5F6;
+  background:
+    radial-gradient(120% 70% at 10% 0%,#1E5D69 0%,rgba(30,93,105,0) 62%),
+    radial-gradient(100% 60% at 100% 100%,#6A4826 0%,rgba(106,72,38,0) 66%),
+    #0B1720;
+  background-attachment:fixed;
+  min-height:100vh;min-height:100dvh;
+}
+b,strong,h1,h2,h3{font-weight:300}
+.doodle{position:fixed;inset:0;width:100%;height:100%;opacity:.07;pointer-events:none}
+.wrap{position:relative;max-width:430px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 110px);min-height:100vh;min-height:100dvh}
+.top{display:flex;justify-content:space-between;align-items:center;padding:0 4px}
+.date{font-size:15px;color:rgba(242,245,246,.78)}
+.round{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:22px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:inherit;cursor:pointer;text-decoration:none;font:inherit;padding:0}
+.round svg{width:20px;height:20px}
+.card{
+  margin-top:18px;padding:24px 22px 22px;border-radius:30px;
+  background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(28px) saturate(140%);-webkit-backdrop-filter:blur(28px) saturate(140%);
+  display:flex;flex-direction:column;gap:18px;
+}
+h1{margin:0;font-size:29px;line-height:1.18;letter-spacing:-.4px}
+ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:13px;font-size:15.5px;line-height:1.45}
+li{display:flex;gap:12px}
+li i{flex:0 0 auto;width:5px;height:5px;margin-top:9px;border-radius:3px;background:#7FD3DC}
+.q{display:flex;gap:12px;padding:14px 16px;border-radius:18px;background:rgba(127,211,220,.12);border:1px solid rgba(127,211,220,.22);font-size:15.5px;line-height:1.45}
+.q svg{flex:0 0 auto;margin-top:2px;width:20px;height:20px}
+.links{display:flex;flex-wrap:wrap;gap:10px;border-top:1px solid rgba(255,255,255,.12);padding-top:14px}
+.pill{flex:1 1 140px;min-width:0;min-height:44px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;border-radius:22px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);font-size:14px;color:inherit;text-decoration:none}
+.pill svg{width:15px;height:15px;flex:0 0 auto}
+.swap{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 28px);display:flex;justify-content:center;pointer-events:none}
+.swap button{pointer-events:auto;width:52px;height:52px;border-radius:26px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:inherit;cursor:pointer;padding:0}
+.swap svg{width:22px;height:22px}
+.rows{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;flex-direction:column;gap:4px;padding:16px 18px;border-radius:22px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);color:inherit;text-decoration:none;font-size:16px;line-height:1.35}
+.row small{font-size:13px;color:rgba(242,245,246,.65)}
+.msg{margin-top:48px;text-align:center;font-size:15.5px;line-height:1.5;color:rgba(242,245,246,.8)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<svg class="doodle" aria-hidden="true"><defs><pattern id="d" width="150" height="150" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(16 18)"><rect x="10" y="22" width="22" height="20" rx="8"/><path d="M14 22V9M20 22V6M26 22V8M31 25l1-11M10 33L3 25"/></g><g transform="translate(92 70) rotate(-25)"><path d="M0 14C9 0 27 0 36 14C27 28 9 28 0 14Z"/><path d="M3 14H33"/></g><g transform="translate(30 104)"><path d="M0 34C8 24 14 12 30 0"/><circle cx="12" cy="20" r="3"/><circle cx="20" cy="11" r="3"/><circle cx="7" cy="28" r="3"/></g></g></pattern></defs><rect width="100%" height="100%" fill="url(#d)"/></svg>
+
+<main class="wrap" id="app"></main>
+
+<script>
+(function(){
+  var app=document.getElementById('app');
+  var data=null, showReserve=false, view='story';
+  var ICON={
+    list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>',
+    back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+    chat:'<svg viewBox="0 0 24 24" fill="none" stroke="#7FD3DC" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H9l-5 4z"/></svg>',
+    out:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+    swap:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13l-3.5-3.5M20 15H7l3.5 3.5"/></svg>'
+  };
+  var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function fmt(d){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');return m?(+m[3])+' '+MONTHS[+m[2]-1]:'';}
+  function safe(u){return /^https:\/\//i.test(u||'')?u:null;}
+  function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+  function txt(tag,cls,t){var e=document.createElement(tag);if(cls)e.className=cls;e.textContent=t||'';return e;}
+
+  function topBar(left,btnHtml,btnLabel,onclick){
+    var t=el('div','top');
+    t.appendChild(txt('span','date',left));
+    var b=el('button','round',btnHtml);b.type='button';b.setAttribute('aria-label',btnLabel);b.onclick=onclick;
+    t.appendChild(b);return t;
+  }
+  function card(s){
+    var c=el('article','card');
+    c.appendChild(txt('h1','',s.headline));
+    var ul=el('ul');
+    (s.points||[]).forEach(function(p){var li=el('li','','<i aria-hidden="true"></i>');li.appendChild(txt('span','',p));ul.appendChild(li);});
+    c.appendChild(ul);
+    if(s.question){var q=el('div','q',ICON.chat);q.appendChild(txt('span','',s.question));c.appendChild(q);}
+    var links=(s.links||[]).filter(function(l){return safe(l.url);});
+    if(links.length){
+      var box=el('div','links');
+      links.forEach(function(l){
+        var a=el('a','pill');a.href=safe(l.url);a.target='_blank';a.rel='noopener noreferrer';
+        a.appendChild(txt('span','',l.label||'More'));a.insertAdjacentHTML('beforeend',ICON.out);box.appendChild(a);
+      });
+      c.appendChild(box);
+    }
+    return c;
+  }
+  function render(){
+    app.innerHTML='';
+    if(!data){app.appendChild(txt('p','msg','Loading…'));return;}
+    if(data==='error'){app.appendChild(txt('p','msg','No story yet. Try again in a moment.'));return;}
+    if(view==='weeks'){
+      app.appendChild(topBar('Past weeks',ICON.back,'Back to this week',function(){view='story';render();}));
+      var rows=el('div','rows');
+      var items=[{date:data.week,headline:data.main&&data.main.headline,url:null,current:true}].concat(data.past||[]);
+      items.forEach(function(p){
+        if(!p.headline)return;
+        var u=safe(p.url);
+        var r=u?el('a','row'):el('div','row');
+        if(u){r.href=u;r.target='_blank';r.rel='noopener noreferrer';}
+        r.appendChild(txt('small','',fmt(p.date)));
+        r.appendChild(txt('span','',p.headline));
+        rows.appendChild(r);
+      });
+      app.appendChild(rows);
+      return;
+    }
+    var s=(showReserve&&data.reserve)?data.reserve:data.main;
+    app.appendChild(topBar(fmt(data.week),ICON.list,'Past weeks',function(){view='weeks';render();}));
+    app.appendChild(card(s));
+    if(data.reserve){
+      var sw=el('div','swap');
+      var b=el('button','',ICON.swap);b.type='button';
+      b.setAttribute('aria-label',showReserve?'Back to this week\u2019s story':'Show the reserve story');
+      b.onclick=function(){showReserve=!showReserve;render();window.scrollTo(0,0);};
+      sw.appendChild(b);app.appendChild(sw);
+    }
+  }
+  function load(){
+    var cached=null;
+    try{cached=JSON.parse(localStorage.getItem('story-cache')||'null');}catch(e){}
+    if(cached){data=cached;}
+    render();
+    fetch('story.json?t='+Date.now(),{cache:'no-store'})
+      .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+      .then(function(j){
+        if(!j||!j.main||!j.main.headline)throw new Error('bad');
+        data=j;try{localStorage.setItem('story-cache',JSON.stringify(j));}catch(e){}
+        render();
+      })
+      .catch(function(){if(!data){data='error';render();}});
+  }
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&view==='story')load();});
+  load();
+})();
+</script>
+</body>
+</html>
