@@ -63,6 +63,35 @@ li i{flex:0 0 auto;width:5px;height:5px;margin-top:9px;border-radius:3px;backgro
 <script>
 (function(){
   var app=document.getElementById('app');
+  function makeIcon(){
+    try{
+      var s=512,c=document.createElement('canvas');c.width=c.height=s;
+      var g=c.getContext('2d');g.scale(s/1024,s/1024);
+      g.fillStyle='#0B1720';g.fillRect(0,0,1024,1024);
+      var a=g.createRadialGradient(100,0,0,100,0,973);
+      a.addColorStop(0,'rgba(30,93,105,1)');a.addColorStop(1,'rgba(30,93,105,0)');
+      g.fillStyle=a;g.fillRect(0,0,1024,1024);
+      var b=g.createRadialGradient(1024,1024,0,1024,1024,820);
+      b.addColorStop(0,'rgba(106,72,38,0.9)');b.addColorStop(1,'rgba(106,72,38,0)');
+      g.fillStyle=b;g.fillRect(0,0,1024,1024);
+      g.strokeStyle='#7FD3DC';g.lineWidth=44;g.lineJoin='round';g.lineCap='round';
+      g.beginPath();
+      g.moveTo(372,284);g.lineTo(652,284);g.arcTo(770,284,770,402,118);
+      g.lineTo(770,510);g.arcTo(770,628,652,628,118);
+      g.lineTo(480,628);g.lineTo(352,772);g.lineTo(352,612);
+      g.quadraticCurveTo(272,592,254,510);
+      g.lineTo(254,402);g.arcTo(254,284,372,284,118);
+      g.closePath();g.stroke();
+      var url=c.toDataURL('image/png');
+      ['apple-touch-icon','icon'].forEach(function(rel){
+        var l=document.createElement('link');l.rel=rel;l.href=url;
+        if(rel==='icon')l.type='image/png';
+        document.head.appendChild(l);
+      });
+    }catch(e){}
+  }
+  makeIcon();
+
   var data=null, showReserve=false, view='story';
   var ICON={
     list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg>',
